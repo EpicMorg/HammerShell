@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] - 2026-11-30
+
+- `ShellSession.Begin(channel, mapName, fileVersion, liveVersion)`: if Hammer refuses the saved `mapversion` (and ±1),
+  asks `liveVersion` for the version Hammer currently holds (e.g. from a fresh File > Export of the open document) and
+  tries it (and ±1). Contributed by [@RedyRT](https://github.com/RedyRT) in
+  [EpicMorg/Hammer-MCP#2](https://github.com/EpicMorg/Hammer-MCP/pull/2). The 0.1.0 overload stays unchanged.
+
 ## [0.1.0] - 2026-11-23
 
 First release: the shell channel client extracted from Hammer-MCP, package `EpicMorg.HammerShell.Client` (namespace `HammerShell.Client`).
