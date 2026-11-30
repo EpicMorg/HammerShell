@@ -64,4 +64,13 @@ public class ShellChannelTests
     [Fact]
     public void NoSessionWithoutAnEditor() =>
         Assert.Null(ShellSession.Begin(new ShellChannel(() => 0), "my_map", 1));
+
+    [Fact]
+    public void LiveVersionIsAskedOnlyWhenTheSavedOnesFail()
+    {
+        var asked = 0;
+        Assert.Null(ShellSession.Begin(new ShellChannel(() => 0), "my_map", 1, () => { asked++; return 5; }));
+        Assert.Equal(1, asked);   // no window: every saved candidate fails, so the live version is tried once
+        Assert.Null(ShellSession.Begin(new ShellChannel(() => 0), "my_map", 1, () => null));
+    }
 }
